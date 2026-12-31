@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="QR//SCAN — lecteur de QR codes rapide et privé. Scannez une image ou une URL directement dans votre navigateur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QR//SCAN — Scan. Decode. Discover.">
+  <meta property="og:description" content="Lecteur de QR codes rapide et privé. Importez une image ou collez une URL.">
+  <meta property="og:image" content="assets/og-image.svg">
+  <meta property="og:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QR//SCAN — Scan. Decode. Discover.">
+  <meta name="twitter:description" content="Lecteur de QR codes rapide et privé.">
+  <meta name="twitter:image" content="assets/og-image.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>QR//SCAN — Scan. Decode. Discover.</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="QR Scan accueil">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v2h-2zM19 19h2v2h-2zM14 19h3v2h-3z"/></svg></span>
+        <span><strong>QR<span>//</span>SCAN</strong><small>QR CODE READER</small></span>
+      </a>
+      <div class="status"><i></i> PRÊT À SCANNER</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> SIMPLE · RAPIDE · PRIVÉ</div>
+        <h1>SCAN.<br><em>DECODE.</em><br>DISCOVER.</h1>
+        <p>Décodez vos QR codes en quelques secondes.<br>Vos images sont traitées directement dans votre navigateur.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-head">
+          <div><span class="mini-label">01 / SOURCE</span><h2>Choisir une source</h2></div>
+          <span class="lock">⌑ TRAITEMENT LOCAL</span>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Source du QR code">
+          <button class="tab active" id="tab-file" role="tab" aria-selected="true" aria-controls="panel-file">＋ Importer une image</button>
+          <button class="tab" id="tab-url" role="tab" aria-selected="false" aria-controls="panel-url">↗ Depuis une URL</button>
+        </div>
+
+        <div class="panel" id="panel-file" role="tabpanel">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input id="file-input" type="file" accept="image/*">
+            <span class="upload-icon">↑</span>
+            <strong>Déposez votre image ici</strong>
+            <span class="muted">ou cliquez pour parcourir vos fichiers</span>
+            <span class="file-types">PNG <b>·</b> JPG <b>·</b> WEBP <b>·</b> GIF</span>
+          </label>
+          <div class="file-name" id="file-name" aria-live="polite"></div>
+        </div>
+
+        <div class="panel hidden" id="panel-url" role="tabpanel">
+          <label class="field-label" for="image-url">URL directe de l'image QR</label>
+          <div class="url-row">
+            <input id="image-url" type="url" placeholder="https://exemple.com/mon-qr.png" autocomplete="url">
+            <button class="primary" id="scan-url">DÉCODER <span>↗</span></button>
+          </div>
+          <p class="hint">L'image doit être accessible publiquement. Certains hébergeurs bloquent la lecture depuis un autre site (CORS).</p>
+        </div>
+
+        <div class="preview hidden" id="preview-wrap">
+          <img id="preview" alt="Aperçu de l'image sélectionnée">
+          <div><span class="mini-label">IMAGE CHARGÉE</span><strong id="preview-title">Votre image</strong></div>
+          <button class="text-button" id="clear-image" type="button">Retirer ×</button>
+        </div>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="result-card">
+        <div class="section-head">
+          <div><span class="mini-label">02 / RÉSULTAT</span><h2>Contenu détecté</h2></div>
+          <span class="result-state" id="result-state">EN ATTENTE</span>
+        </div>
+        <div class="result-empty" id="result-empty">
+          <span class="target-icon">⌗</span>
+          <strong>Rien à afficher pour le moment</strong>
+          <span class="muted">Importez une image ou indiquez une URL pour commencer.</span>
+        </div>
+        <div class="result-content hidden" id="result-content">
+          <div class="result-type" id="result-type">TEXTE DÉTECTÉ</div>
+          <pre id="result-text"></pre>
+          <div class="result-actions">
+            <button class="primary" id="copy-result">COPIER LE RÉSULTAT</button>
+            <a class="secondary hidden" id="open-result" href="#" target="_blank" rel="noopener noreferrer">OUVRIR LE LIEN ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-head">
+          <div><span class="mini-label">03 / MÉMOIRE LOCALE</span><h2>Historique récent</h2></div>
+          <button class="text-button" id="clear-history" type="button">Tout effacer</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <div class="history-empty">Vos derniers scans apparaîtront ici.</div>
+        </div>
+        <p class="hint">L'historique est conservé sur cet appareil uniquement, dans le stockage local du navigateur.</p>
+      </section>
+    </main>
+    <footer><span>QR//SCAN <b>© 2026</b></span><span>BUILT FOR SPEED <i>●</i></span></footer>
+  </div>
+  <canvas id="canvas" class="visually-hidden"></canvas>
+</body>
+</html>
